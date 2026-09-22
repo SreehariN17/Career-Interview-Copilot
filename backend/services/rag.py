@@ -5,7 +5,11 @@ from services.chroma_db import search_documents
 
 # Retrieve the best chunk, build a prompt, 
 # Send the prompt to gemini, return the answer
-def answer_question(question):
+def answer_question(question, history):
+    conversation = ""
+    for msg in history:
+        conversation += f"{msg.role.capitalize()}: {msg.content}\n"
+
     # Create embedding for user's question
     question_embedding = create_embedding(question)
 
@@ -23,10 +27,13 @@ def answer_question(question):
     Answer ONLY using the provided context.
     If the answer cannot be found in the provided context, say "The uploaded documents do not contain that information."
     
-    Resume Information:
+    Context:
     {context}
 
-    Interview Question:
+    Previous Conversation:
+    {conversation}
+
+    Question:
     {question}
     """
 

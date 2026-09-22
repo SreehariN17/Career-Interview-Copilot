@@ -9,8 +9,13 @@ from pydantic import BaseModel
 
 from services.rag import answer_question
 
+class Message(BaseModel):
+    role: str
+    content: str
+
 class ChatRequest(BaseModel):
     message: str
+    history: List[Message] = []
 
 app = FastAPI()
 
@@ -43,7 +48,7 @@ async def upload_documents(files: List[UploadFile] = File(...)):
 
 @app.post("/chat")
 def chat(request: ChatRequest):
-    response = answer_question(request.message)
+    response = answer_question(request.message, request.history)
     return {
         "response": response
     }

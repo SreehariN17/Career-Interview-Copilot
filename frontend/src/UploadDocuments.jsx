@@ -34,9 +34,7 @@ function UploadDocuments() {
     return (
         <div>
 
-            <h2>
-                Upload Documents
-            </h2>
+            <h2>Upload Documents</h2>
 
             <input
                 type="file"
@@ -49,9 +47,7 @@ function UploadDocuments() {
                 Upload
             </button>
 
-            <p>
-                {message}
-            </p>
+            <p>{message}</p>
 
         </div>
     );
